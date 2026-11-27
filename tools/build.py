@@ -10,6 +10,7 @@ import html
 import json
 import pathlib
 import re
+import hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "articles"
@@ -50,6 +51,8 @@ STUDY_PLAN = [
         ("study-hoshu-overview", "補習所考査の勉強方法", "補習所考査"),
     ]},
 ]
+
+CSS_VER = hashlib.md5((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
 
 NAV = [("index.html", "ホーム"), ("study.html", "勉強方法"), ("exam.html", "試験情報"),
        ("career.html", "就活・キャリア"), ("about.html", "サイト情報")]
@@ -94,7 +97,7 @@ def head(title, desc, base, canonical, extra=""):
   <meta property="og:url" content="{SITE_URL}{canonical}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:locale" content="ja_JP">
-  <link rel="stylesheet" href="{base}assets/style.css">
+  <link rel="stylesheet" href="{base}assets/style.css?v={CSS_VER}">
 {extra}</head>
 <body>
 '''
