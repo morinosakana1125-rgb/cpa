@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://morinosakana1125-rgb.github.io/cpa/sitemap.xml
