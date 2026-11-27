@@ -14,7 +14,7 @@ import hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "articles"
-SITE_NAME = "会計士を目指す人"
+SITE_NAME = "会計士を目指す魚"
 TAGLINE = "公認会計士の勉強方法と就活情報"
 SITE_URL = "https://morinosakana1125-rgb.github.io/cpa/"
 
