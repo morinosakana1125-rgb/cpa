@@ -156,3 +156,27 @@ tbody th { background: var(--pale); white-space: nowrap; }
 .site-footer ul { list-style: none; margin: 0; padding: 26px 0 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; }
 .site-footer a { color: #cfcfcf; text-decoration: none; }
 .copy { text-align: center; padding: 10px 0 26px; color: #8a8a8a; }
+
+/* ---------- Profile ---------- */
+.avatar {
+  width: 96px; height: 96px; margin: 4px auto 12px; background: var(--black); color: var(--white);
+  display: grid; place-items: center; font-size: 46px; font-weight: 700; line-height: 1;
+}
+.avatar-lg { width: 120px; height: 120px; font-size: 58px; margin: 0; flex: 0 0 120px; }
+.profile-widget .widget-body { padding: 22px 20px 20px; text-align: center; }
+.pw-name { font-weight: 700; font-size: 18px; margin: 0; letter-spacing: .12em; }
+.pw-role { font-size: 12px; color: var(--sub); margin: 2px 0 14px; letter-spacing: .08em; }
+.pw-text { font-size: 13px; line-height: 1.8; text-align: left; margin: 0 0 14px; }
+.widget .pw-career { text-align: left; border-top: 1px solid var(--line); margin-bottom: 16px; }
+.widget .pw-career li { font-size: 13px; padding: 8px 0; line-height: 1.6; }
+.pw-career .when { display: block; font-size: 11px; font-weight: 700; color: var(--sub); letter-spacing: .06em; }
+.pw-more {
+  display: block; border: 1px solid var(--black); padding: 10px; font-size: 13px; font-weight: 700;
+  text-decoration: none; letter-spacing: .1em;
+}
+.pw-more:hover { background: var(--black); color: var(--white); opacity: 1; }
+.profile-head { display: flex; align-items: center; gap: 22px; margin: 22px 0 8px; }
+.profile-head .pw-role { margin-bottom: 0; }
+@media (max-width: 520px) { .profile-head { flex-direction: column; text-align: center; } }
+.profile-head p { margin: 0; }
+.avatar svg { width: 64%; height: auto; display: block; }

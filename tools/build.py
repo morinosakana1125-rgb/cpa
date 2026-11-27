@@ -54,7 +54,23 @@ STUDY_PLAN = [
 
 CSS_VER = hashlib.md5((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]
 
-NAV = [("index.html", "ホーム"), ("study.html", "勉強方法"), ("exam.html", "試験情報"),
+PROFILE = {
+    "name": "森の魚",
+    "role": "会計士を目指す人",
+    "icon": ('<svg viewBox="0 0 100 60" role="img" aria-label="魚のアイコン">'
+             '<path fill="#fff" d="M8 30 C 20 8, 52 4, 70 26 L 94 8 L 88 30 L 94 52 L 70 34 C 52 56, 20 52, 8 30 Z"/>'
+             '<circle cx="24" cy="26" r="3.2" fill="#111"/></svg>'),
+    "summary": "大学1年春にCPA会計学院で学習開始。2024年12月に短答式試験、2025年8月に論文式試験に合格。",
+    "career": [
+        ("大学1年 春", "CPA会計学院で勉強をスタート"),
+        ("2024年12月", "短答式試験に合格"),
+        ("2025年8月", "論文式試験に合格"),
+        ("現在", "早稲田大学4年生"),
+        ("2027年春", "BIG4のFASに入社予定"),
+    ],
+}
+
+NAV = [("index.html", "ホーム"), ("profile.html", "プロフィール"), ("study.html", "勉強方法"), ("exam.html", "試験情報"),
        ("career.html", "就活・キャリア"), ("about.html", "サイト情報")]
 
 
@@ -140,6 +156,16 @@ def sidebar(arts, base):
                 gn = sum(1 for s, _, _ in g["items"] if s in by_slug)
                 cats.append(f'        <li class="sub-list"><a href="{base}study.html#{g["id"]}">{g["group"]}<span class="count">({gn})</span></a></li>')
     return f'''    <aside class="side-col">
+      <div class="widget profile-widget">
+        <p class="widget-title">プロフィール</p>
+        <div class="widget-body">
+          <div class="avatar">{PROFILE["icon"]}</div>
+          <p class="pw-name">{PROFILE["name"]}</p>
+          <p class="pw-role">{PROFILE["role"]}</p>
+          <p class="pw-text">{PROFILE["summary"]}</p>
+          <a class="pw-more" href="{base}profile.html">プロフィールを詳しく見る</a>
+        </div>
+      </div>
       <div class="widget">
         <p class="widget-title">おすすめ記事</p>
         <ol>
@@ -308,6 +334,7 @@ def build():
             "@context": "https://schema.org", "@type": "Article", "headline": a["title"],
             "description": a["summary"], "datePublished": a["date"], "dateModified": updated,
             "inLanguage": "ja", "mainEntityOfPage": f'{SITE_URL}articles/{a["slug"]}.html',
+            "author": {"@type": "Person", "name": PROFILE["name"], "url": SITE_URL + "profile.html"},
             "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL},
         }, ensure_ascii=False)
         crumb = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -343,8 +370,49 @@ def build():
 '''
     page("about.html", f"サイト情報｜{SITE_NAME}", f"{SITE_NAME}の編集方針・免責事項。", "about.html", "", main, arts)
 
+    # ---------- profile ----------
+    tl = "\n".join(f'        <li><span class="when">{w}</span>{t}</li>' for w, t in PROFILE["career"])
+    main = f'''      <div class="breadcrumb"><a href="index.html">ホーム</a> ＞ プロフィール</div>
+      <h1>{PROFILE["name"]}のプロフィール</h1>
+      <div class="profile-head">
+        <div class="avatar avatar-lg">{PROFILE["icon"]}</div>
+        <div>
+          <p class="pw-name">{PROFILE["name"]}</p>
+          <p class="pw-role">{PROFILE["role"]}／「{SITE_NAME}」管理人</p>
+        </div>
+      </div>
+      <div class="toc">
+        <div class="toc-title">目次（見たい項目へ）</div>
+        <ol>
+          <li><a href="#intro">はじめに</a></li>
+          <li><a href="#career">{PROFILE["name"]}の経歴</a></li>
+          <li><a href="#site">「{SITE_NAME}」について</a></li>
+        </ol>
+      </div>
+      <h2 id="intro">はじめに</h2>
+      <p>はじめまして。「{SITE_NAME}」を運営している<strong>{PROFILE["name"]}</strong>です。</p>
+      <p>早稲田大学の4年生です。大学1年の春にCPA会計学院で勉強を始め、<strong>2024年12月に短答式試験、2025年8月に論文式試験に合格</strong>しました。2027年春からは、BIG4のFASで働く予定です。</p>
+      <h2 id="career">{PROFILE["name"]}の経歴</h2>
+      <ul class="timeline">
+{tl}
+      </ul>
+      <h2 id="site">「{SITE_NAME}」について</h2>
+      <p>このサイトでは、公認会計士試験の勉強方法、試験の仕組みと日程、合格後の就職活動についてまとめています。</p>
+      <p>勉強方法は、短答式試験・論文式試験・補習所考査に分けて、科目ごとに書いていく予定です。</p>
+      <ul>
+        <li><a href="study.html">勉強方法の記事を見る</a></li>
+        <li><a href="exam.html">試験情報の記事を見る</a></li>
+        <li><a href="career.html">就活・キャリアの記事を見る</a></li>
+      </ul>
+'''
+    person = json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {
+        "@type": "Person", "name": PROFILE["name"], "jobTitle": PROFILE["role"], "description": PROFILE["summary"],
+        "url": SITE_URL + "profile.html"}}, ensure_ascii=False)
+    page("profile.html", f'{PROFILE["name"]}のプロフィール｜{SITE_NAME}', PROFILE["summary"], "profile.html", "", main, arts,
+         f'  <script type="application/ld+json">{person}</script>\n')
+
     # ---------- sitemap / robots ----------
-    urls = [("", None)] + [(c["page"], None) for c in CATS.values()] + [("about.html", None)] + \
+    urls = [("", None)] + [(c["page"], None) for c in CATS.values()] + [("about.html", None), ("profile.html", None)] + \
            [(f'articles/{a["slug"]}.html', a.get("updated", a["date"])) for a in arts]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{SITE_URL}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls]
