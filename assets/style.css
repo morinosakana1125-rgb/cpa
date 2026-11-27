@@ -1,9 +1,9 @@
-/* 会計士を目指す魚 */
+/* 会計士を目指す人 */
 :root {
   --bg: #f6f1e7;        /* 背景：薄いベージュ */
-  --beige: #cdb68d;     /* メニューバー：濃いめのベージュ */
-  --beige-dark: #a88d62;
-  --beige-pale: #efe6d4;
+  --beige: #e6d9bf;     /* メニューバー：濃いめのベージュ */
+  --beige-dark: #cbb791;
+  --beige-pale: #f2eadb;
   --white: #ffffff;
   --ink: #2f2a24;
   --sub: #6e655a;
@@ -30,24 +30,29 @@ a:hover { text-decoration: none; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 
 /* ---------- Header ---------- */
-.site-header { background: var(--white); border-bottom: 1px solid var(--line); }
-.site-header .wrap { padding-top: 18px; padding-bottom: 18px; }
-.site-title { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.4; }
+.site-header { background: var(--beige); position: sticky; top: 0; z-index: 20; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.site-title { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.4; }
 .site-title a { color: var(--ink); text-decoration: none; }
-.site-desc { margin: 2px 0 0; font-size: 13px; color: var(--sub); }
+.site-desc { margin: 2px 0 0; font-size: 12px; color: var(--sub); }
 
-.global-nav { background: var(--beige); }
-.global-nav ul { list-style: none; margin: 0 auto; padding: 0 16px; max-width: var(--max); display: flex; flex-wrap: wrap; }
-.global-nav a {
-  display: block; padding: 13px 22px; color: var(--ink); text-decoration: none;
-  font-weight: 700; font-size: 15px;
+.hamburger {
+  flex: 0 0 44px; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  background: transparent; border: 1px solid var(--beige-dark);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
 }
-.global-nav a:hover, .global-nav a[aria-current="page"] { background: var(--beige-dark); color: var(--white); }
-@media (max-width: 640px) {
-  .global-nav ul { padding: 0; }
-  .global-nav li { width: 50%; }
-  .global-nav a { padding: 11px 14px; font-size: 14px; border-bottom: 1px solid var(--beige-dark); }
-}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); transition: transform .2s ease, opacity .2s ease; }
+.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.global-nav { display: none; background: var(--white); border-top: 1px solid var(--beige-dark); border-bottom: 1px solid var(--beige-dark); }
+.global-nav.open { display: block; }
+.global-nav ul { list-style: none; margin: 0 auto; padding: 0 16px; max-width: var(--max); }
+.global-nav li { border-bottom: 1px solid var(--line); }
+.global-nav li:last-child { border-bottom: none; }
+.global-nav a { display: block; padding: 14px 4px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+.global-nav a:hover, .global-nav a[aria-current="page"] { color: var(--link); }
 
 /* ---------- Layout ---------- */
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; padding: 28px 16px 56px; max-width: var(--max); margin: 0 auto; }
@@ -141,7 +146,7 @@ tbody th { background: #fcfaf6; white-space: nowrap; }
 .widget ol li a::before {
   counter-increment: rank; content: counter(rank);
   position: absolute; left: 14px; top: 11px; width: 20px; height: 20px; line-height: 20px; text-align: center;
-  background: var(--beige-dark); color: var(--white); font-size: 12px; font-weight: 700;
+  background: var(--beige-dark); color: var(--ink); font-size: 12px; font-weight: 700;
 }
 .widget .sub-list a { padding-left: 32px; font-size: 13px; }
 .widget-body { padding: 14px 16px; font-size: 14px; }

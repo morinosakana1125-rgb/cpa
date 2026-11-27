@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-会計士を目指す魚 — サイト生成スクリプト
+会計士を目指す人 — サイト生成スクリプト
 
 使い方:  python3 tools/build.py
   content/articles/*.html（先頭にメタ情報コメント付きの本文）から、
@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "articles"
-SITE_NAME = "会計士を目指す魚"
+SITE_NAME = "会計士を目指す人"
 TAGLINE = "公認会計士の勉強方法と就活情報"
 SITE_URL = "https://morinosakana1125-rgb.github.io/cpa/"
 
@@ -106,16 +106,21 @@ def header(current, base, is_top=False):
         for h, t in NAV)
     tag = "h1" if is_top else "p"
     return f'''  <header class="site-header">
-    <div class="wrap">
-      <{tag} class="site-title"><a href="{base}index.html">{SITE_NAME}</a></{tag}>
-      <p class="site-desc">{TAGLINE}</p>
+    <div class="wrap header-inner">
+      <div>
+        <{tag} class="site-title"><a href="{base}index.html">{SITE_NAME}</a></{tag}>
+        <p class="site-desc">{TAGLINE}</p>
+      </div>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </header>
-  <nav class="global-nav">
-    <ul>
+    <nav class="global-nav" id="global-nav">
+      <ul>
 {links}
-    </ul>
-  </nav>
+      </ul>
+    </nav>
+  </header>
 '''
 
 
@@ -166,6 +171,16 @@ def footer(base):
     </div>
     <div class="copy">© 2026 {SITE_NAME}</div>
   </footer>
+  <script>
+    (function () {{
+      var b = document.querySelector(".hamburger"), n = document.getElementById("global-nav");
+      b.addEventListener("click", function () {{
+        var o = n.classList.toggle("open");
+        b.classList.toggle("open", o);
+        b.setAttribute("aria-expanded", o ? "true" : "false");
+      }});
+    }})();
+  </script>
 </body>
 </html>
 '''

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>就活・キャリア｜会計士を目指す魚</title>
+  <title>就活・キャリア｜会計士を目指す人</title>
   <meta name="description" content="就活・キャリアに関する記事の一覧。">
   <link rel="canonical" href="https://morinosakana1125-rgb.github.io/cpa/career.html">
-  <meta property="og:site_name" content="会計士を目指す魚">
-  <meta property="og:title" content="就活・キャリア｜会計士を目指す魚">
+  <meta property="og:site_name" content="会計士を目指す人">
+  <meta property="og:title" content="就活・キャリア｜会計士を目指す人">
   <meta property="og:description" content="就活・キャリアに関する記事の一覧。">
   <meta property="og:url" content="https://morinosakana1125-rgb.github.io/cpa/career.html">
   <meta property="og:type" content="website">
@@ -16,20 +16,25 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <p class="site-title"><a href="index.html">会計士を目指す魚</a></p>
-      <p class="site-desc">公認会計士の勉強方法と就活情報</p>
+    <div class="wrap header-inner">
+      <div>
+        <p class="site-title"><a href="index.html">会計士を目指す人</a></p>
+        <p class="site-desc">公認会計士の勉強方法と就活情報</p>
+      </div>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </header>
-  <nav class="global-nav">
-    <ul>
+    <nav class="global-nav" id="global-nav">
+      <ul>
       <li><a href="index.html">ホーム</a></li>
       <li><a href="study.html">勉強方法</a></li>
       <li><a href="exam.html">試験情報</a></li>
       <li><a href="career.html" aria-current="page">就活・キャリア</a></li>
       <li><a href="about.html">サイト情報</a></li>
-    </ul>
-  </nav>
+      </ul>
+    </nav>
+  </header>
   <div class="layout">
     <main class="main-col">
       <div class="breadcrumb"><a href="index.html">ホーム</a> ＞ 就活・キャリア</div>
@@ -75,7 +80,17 @@
         <li><a href="about.html#disclaimer">免責事項</a></li>
       </ul>
     </div>
-    <div class="copy">© 2026 会計士を目指す魚</div>
+    <div class="copy">© 2026 会計士を目指す人</div>
   </footer>
+  <script>
+    (function () {
+      var b = document.querySelector(".hamburger"), n = document.getElementById("global-nav");
+      b.addEventListener("click", function () {
+        var o = n.classList.toggle("open");
+        b.classList.toggle("open", o);
+        b.setAttribute("aria-expanded", o ? "true" : "false");
+      });
+    })();
+  </script>
 </body>
 </html>
