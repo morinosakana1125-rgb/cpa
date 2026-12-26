@@ -256,7 +256,6 @@ def build():
                 stage_items[g["stage"]].append(soon_item(t, th))
 
     cat_boxes = "\n".join(f'        <a class="link-box" href="{c["page"]}">{c["label"]}</a>' for c in CATS.values())
-    stage_boxes = "\n".join(f'        <a class="link-box" href="#{k}">{v["label"]}</a>' for k, v in STAGES.items())
     stage_secs = "".join(f'      <h2 id="{k}">{v["h2"]}</h2>\n' + post_list(stage_items[k]) for k, v in STAGES.items())
 
     main = f'''      <div class="banner">
@@ -277,13 +276,8 @@ def build():
       </div>
 
       <h2 id="find">「{SITE_NAME}」で見つかる会計士情報</h2>
-      <h3>（１）3カテゴリーから会計士情報を探す</h3>
       <div class="link-grid">
 {cat_boxes}
-      </div>
-      <h3>（２）3段階から会計士情報を探す</h3>
-      <div class="link-grid">
-{stage_boxes}
       </div>
 
 {stage_secs}
