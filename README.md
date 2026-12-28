@@ -17,6 +17,7 @@
    - `category`: `study`（勉強方法）/ `exam`（試験情報）/ `career`（就活・キャリア）
    - `stage`: `before`（目指すと決めたら）/ `until`（合格まで）/ `after`（合格したら）
    - 更新したときは `updated: YYYY-MM-DD` を追加
+   - 導入の直後（目次の前）に、必ず「この記事でわかること」の枠（`<div class="box">`）を入れる。結論を3点ほど、本文と一致する内容で書く（AIO対策）
 2. `python3 tools/build.py` を実行
 3. 変更をコミットして push
 

@@ -35,7 +35,8 @@ STUDY_PLAN = [
         ("study-overview", "公認会計士試験の勉強方法【総論】", "勉強方法<br>総論"),
     ]},
     {"group": "短答式試験", "id": "tanto", "stage": "until", "items": [
-        ("study-tanto-zaimu", "短答式試験｜財務会計論の勉強方法", "短答式<br>財務会計論"),
+        ("study-tanto-zaimu", "短答式試験｜財務会計論【計算】の勉強方法", "短答式<br>財務計算"),
+        ("study-tanto-zaimu-riron", "短答式試験｜財務会計論【理論】の勉強方法", "短答式<br>財務理論"),
         ("study-tanto-kanri", "短答式試験｜管理会計論の勉強方法", "短答式<br>管理会計論"),
         ("study-tanto-kansa", "短答式試験｜監査論の勉強方法", "短答式<br>監査論"),
         ("study-tanto-kigyo", "短答式試験｜企業法の勉強方法", "短答式<br>企業法"),
