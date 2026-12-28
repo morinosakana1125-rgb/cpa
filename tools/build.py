@@ -42,6 +42,7 @@ STUDY_PLAN = [
         ("study-tanto-kigyo", "短答式試験｜企業法の勉強方法", "短答式<br>企業法"),
     ]},
     {"group": "論文式試験", "id": "ronbun", "stage": "until", "items": [
+        ("study-ronbun-zaimu", "論文式試験｜財務会計論【計算】の勉強方法", "論文式<br>財務計算"),
         ("study-ronbun-kaikei", "論文式試験｜会計学の勉強方法", "論文式<br>会計学"),
         ("study-ronbun-kansa", "論文式試験｜監査論の勉強方法", "論文式<br>監査論"),
         ("study-ronbun-kigyo", "論文式試験｜企業法の勉強方法", "論文式<br>企業法"),
