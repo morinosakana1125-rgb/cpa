@@ -180,3 +180,14 @@ tbody th { background: var(--pale); white-space: nowrap; }
 @media (max-width: 520px) { .profile-head { flex-direction: column; text-align: center; } }
 .profile-head p { margin: 0; }
 .avatar svg { width: 64%; height: auto; display: block; }
+
+.flow { margin: 24px 0; }
+.flow figcaption { font-weight: 700; margin-bottom: 8px; }
+.flow ol { list-style: none; margin: 0; padding: 0; }
+.flow li { border: 1px solid var(--black); padding: 10px 14px; text-align: center; margin: 0; }
+.flow li + li { margin-top: 22px; position: relative; }
+.flow li + li::before { content: "↓"; position: absolute; top: -23px; left: 0; right: 0; }
+.flow li span { display: block; font-size: 12px; margin-top: 4px; }
+.flow li:last-child { background: var(--black); color: #fff; }
+.table-wrap.score table { min-width: 0; }
+.flow li strong { background: none; color: inherit; text-decoration: none; }
