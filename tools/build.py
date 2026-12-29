@@ -43,12 +43,12 @@ STUDY_PLAN = [
     ]},
     {"group": "論文式試験", "id": "ronbun", "stage": "until", "items": [
         ("study-ronbun-zaimu", "論文式試験｜財務会計論【計算】の勉強方法", "論文式<br>財務計算"),
-        ("study-ronbun-kaikei", "論文式試験｜会計学の勉強方法", "論文式<br>会計学"),
+        ("study-ronbun-kaikei", "論文式試験｜会計学【管理会計論・財務理論】の勉強方法", "論文式<br>会計学"),
         ("study-ronbun-kansa", "論文式試験｜監査論の勉強方法", "論文式<br>監査論"),
         ("study-ronbun-kigyo", "論文式試験｜企業法の勉強方法", "論文式<br>企業法"),
         ("study-ronbun-sozei", "論文式試験｜租税法【計算】の勉強方法", "論文式<br>租税法計算"),
         ("study-ronbun-sozei-riron", "論文式試験｜租税法【理論】の勉強方法", "論文式<br>租税法理論"),
-        ("study-ronbun-sentaku", "論文式試験｜選択科目の勉強方法", "論文式<br>選択科目"),
+        ("study-ronbun-sentaku", "論文式試験｜経営学の勉強方法", "論文式<br>経営学"),
     ]},
     {"group": "補習所考査", "id": "hoshu", "stage": "after", "items": [
         ("study-hoshu-overview", "補習所考査の勉強方法", "補習所考査"),
