@@ -33,6 +33,7 @@ STAGES = {
 STUDY_PLAN = [
     {"group": "総論", "id": "sogo", "stage": "before", "items": [
         ("study-overview", "公認会計士試験の勉強方法【総論】", "勉強方法<br>総論"),
+        ("study-compact-summary", "CPA生向け｜コンパクトサマリー（コンサマ）の作り込み方と使い方", "コンサマの<br>使い方"),
     ]},
     {"group": "短答式試験", "id": "tanto", "stage": "until", "items": [
         ("study-tanto-zaimu", "短答式試験｜財務会計論【計算】の勉強方法", "短答式<br>財務計算"),
