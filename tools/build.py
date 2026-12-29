@@ -47,6 +47,7 @@ STUDY_PLAN = [
         ("study-ronbun-kansa", "論文式試験｜監査論の勉強方法", "論文式<br>監査論"),
         ("study-ronbun-kigyo", "論文式試験｜企業法の勉強方法", "論文式<br>企業法"),
         ("study-ronbun-sozei", "論文式試験｜租税法【計算】の勉強方法", "論文式<br>租税法計算"),
+        ("study-ronbun-sozei-riron", "論文式試験｜租税法【理論】の勉強方法", "論文式<br>租税法理論"),
         ("study-ronbun-sentaku", "論文式試験｜選択科目の勉強方法", "論文式<br>選択科目"),
     ]},
     {"group": "補習所考査", "id": "hoshu", "stage": "after", "items": [
